@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 Sitemap: https://tenyo.aescalante.dev/sitemap.xml
+# AI / LLM Context Discovery (claude-seo standard)
+# https://tenyo.aescalante.dev/llms.txt

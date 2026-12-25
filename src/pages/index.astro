@@ -2,316 +2,234 @@
 import Layout from '../layouts/Layout.astro';
 import {
   Target,
-  Dumbbell,
-  Shield,
   Activity,
-  Timer,
+  Dumbbell,
   Lock,
-  Coffee,
   Check,
   X,
   ArrowRight,
-  ExternalLink,
-  Sparkles,
   Download,
   Users,
-  HelpCircle,
   Smartphone,
-  Flame,
-  Award,
-  Layers,
   ChevronRight,
-  ShieldCheck,
-  CheckCircle2,
-  Globe,
+  ChevronDown,
   Info
 } from '@lucide/astro';
 
-const features = [
+const benefits = [
   {
     icon: Target,
-    title: "Mapa Corporal Interactivo en Rive",
-    description: "Toca directamente la zona muscular que deseas entrenar (pecho, espalda, brazos, piernas, abdomen) en modelos vectoriales de Toji y Maki con rotación 360° Frente / Espalda.",
-    tag: "Exclusivo Rive 2D"
+    title: "Mapa muscular interactivo",
+    description: "Toca una zona del cuerpo y ve ejercicios para entrenarla (frente y espalda)."
   },
   {
     icon: Activity,
-    title: "+1,300 Ejercicios con Biomecánica",
-    description: "Biblioteca masiva con máquinas de gimnasio, barras olímpicas, mancuernas, poleas y peso corporal (calistenia en casa) con desglose de agonistas y sinergistas.",
-    tag: "Gym & Casa"
+    title: "Guías paso a paso",
+    description: "Postura, ejecución y músculos trabajados (agonistas y sinergistas) en cada ejercicio."
   },
   {
     icon: Dumbbell,
-    title: "Protocolos y Rutinas Inteligentes",
-    description: "Rutinas estructuradas listas para ejecutar según tu nivel y equipamiento disponible, con series, repeticiones recomendadas y descansos.",
-    tag: "Fuerza e Hipertrofia"
-  },
-  {
-    icon: Award,
-    title: "Progreso Semanal sin Complicaciones",
-    description: "Visualiza tus días de entrenamiento, volumen acumulado en kg, tiempo total invertido y cálculo automático de tu Índice de Masa Corporal (IMC).",
-    tag: "Métricas Claras"
-  },
-  {
-    icon: Timer,
-    title: "Temporizador de Descanso Integrado",
-    description: "Controla tus tiempos de recuperación entre series sin salir de la rutina para mantener la intensidad exacta que tu cuerpo necesita.",
-    tag: "Enfoque Total"
+    title: "Rutinas listas",
+    description: "Series, repeticiones y descansos sugeridos según tu nivel y equipo (gym o peso corporal en casa). Incluye temporizador y registro de días, volumen, tiempo e IMC."
   },
   {
     icon: Lock,
-    title: "100% Offline y Privacidad Absoluta",
-    description: "Tus datos viven en tu dispositivo con Room Database. Sin registros obligatorios, sin nube y sin publicidad que interrumpa tus entrenamientos.",
-    tag: "Zero Telemetría"
+    title: "Privado y local",
+    description: "Tus datos se guardan en tu teléfono. Sin anuncios y sin registro obligatorio."
   }
 ];
 
 const screenshots = [
   {
-    src: "/assets/01_splash_screen.webp",
-    title: "Identidad & Filosofía",
-    subtitle: "Disciplina · Fuerza · Esfuerzo"
-  },
-  {
     src: "/assets/02_home_dashboard.webp",
-    title: "Dashboard de Inicio",
-    subtitle: "Métricas y Protocolo Diario"
+    caption: "Inicio con resumen de entrenamiento"
   },
   {
     src: "/assets/03_exercises_catalog.webp",
-    title: "Catálogo Anatómico",
-    subtitle: "+1,300 Ejercicios por Músculo"
+    caption: "Catálogo con +1,300 ejercicios por grupo muscular"
   },
   {
     src: "/assets/04_exercise_detail.webp",
-    title: "Detalle Biomecánico",
-    subtitle: "Agonistas, Sinergistas y Pasos"
+    caption: "Detalle del ejercicio y músculos trabajados"
   },
   {
     src: "/assets/05_onboarding_rive_bodymap.webp",
-    title: "Selector Corporal Rive",
-    subtitle: "Interactivo Frente y Espalda"
+    caption: "Mapa muscular frente y espalda"
   }
 ];
 
 const faqs = [
   {
-    q: "¿Cómo me uno a la prueba cerrada y descargo Tenyo en Google Play?",
-    a: "Google Play requiere 2 pasos rápidos: primero haz clic en '1. Unirme al Grupo de Testers' para autorizar tu cuenta de Google. Luego, puedes instalar la aplicación directamente desde tu celular Android mediante la ficha de Google Play Store, o si estás en una computadora, aceptar la invitación desde el enlace web de prueba (play.google.com/apps/testing/...) y se sincronizará con tu teléfono."
+    q: "¿Cómo me uno a la prueba cerrada?",
+    a: "Primero únete al grupo de testers con tu cuenta de Google. Después abre el enlace de Google Play (o acepta la invitación web) para instalar la aplicación."
   },
   {
-    q: "¿Por qué Google Play dice 'App not available' al abrir el enlace?",
-    a: "Este error ocurre casi siempre si tienes varias cuentas de Google en tu dispositivo o navegador y estás abriendo el enlace con una cuenta distinta a la que usaste para unirte al Grupo de Testers. Para solucionarlo: 1) Cambia a la cuenta de Google con la que te uniste al grupo en la esquina superior del navegador. 2) Si estás en el teléfono desde WhatsApp o redes sociales, abre el enlace en tu navegador Chrome nativo para mantener tu sesión activa. 3) Espera 2 minutos a que Google termine de propagar la membresía del grupo."
+    q: "¿Por qué Google Play dice que la app no está disponible?",
+    a: "Ocurre cuando abres el enlace con otra cuenta de Google, desde un navegador interno (como WhatsApp), o antes de que Google active tu permiso tras unirte al grupo."
   },
   {
-    q: "¿Qué versión de Android necesito?",
-    a: "Tenyo es compatible con dispositivos Android 8.0 (Oreo / API 27) o superior, con experiencia recomendada y optimizada para Android 14+ (API 34+)."
+    q: "¿Funciona sin internet?",
+    a: "Sí. Todas las guías, rutinas, el temporizador de descanso y tu progreso se guardan en tu dispositivo y funcionan sin conexión."
   },
   {
-    q: "¿Tenyo funciona sin conexión a internet?",
-    a: "Sí, al 100%. Toda la biblioteca de más de 1,300 ejercicios, tus marcas personales y la lógica de rutinas funcionan de forma completamente offline usando la base de datos local (Room) de tu teléfono."
-  },
-  {
-    q: "¿Tiene ejercicios para hacer en casa sin pesas?",
-    a: "Totalmente. El catálogo incluye cientos de ejercicios de peso corporal (calistenia, core, piernas y tren superior) para quienes entrenan desde casa sin equipo, además de ejercicios completos para gimnasio con máquinas, barras y mancuernas."
-  },
-  {
-    q: "¿Necesito registrarme o pagar suscripción?",
-    a: "No. Tenyo es una aplicación independiente, de código abierto, sin suscripciones obligatorias ni muros de pago. Si deseas apoyar el proyecto, puedes invitarle un café al desarrollador en Buy Me a Coffee."
+    q: "¿Necesito cuenta o pago?",
+    a: "No necesitas crear cuenta ni pagar suscripción. Tenyo es gratuito y de código abierto."
   }
 ];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((item) => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.a
+    }
+  }))
+};
 ---
 
-<Layout>
-  <!-- Hero Section -->
-  <section class="relative pt-12 sm:pt-20 pb-20 overflow-hidden">
-    <!-- Ambient glow gradients with breathing pulse -->
-    <div class="absolute top-1/4 left-1/2 w-[700px] h-[700px] bg-emerald-500/15 rounded-full blur-[140px] pointer-events-none animate-pulse-glow"></div>
-    <div class="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-emerald-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+<Layout schema={faqSchema}>
+  <!-- Sección 1: Hero -->
+  <section class="relative pt-10 sm:pt-16 pb-16 overflow-hidden">
+    <div class="absolute top-1/4 left-1/2 w-[640px] h-[640px] bg-emerald-500/15 rounded-full blur-[140px] pointer-events-none animate-pulse-glow"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <!-- Release Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wide mb-6 hover:border-emerald-400 transition-colors cursor-default">
-          <Sparkles class="w-3.5 h-3.5 text-emerald-400 animate-spin" style="animation-duration: 8s;" />
-          <span>Prueba Cerrada Oficial en Google Play</span>
-          <span class="text-zinc-600">|</span>
-          <span class="text-zinc-300">+1,300 Ejercicios Gym & Casa</span>
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wide mb-5">
+          <span>Prueba cerrada en Google Play</span>
         </div>
 
-        <!-- Main Headline -->
-        <h1 class="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-6">
-          Domina cada ejercicio.<br />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-200">
-            Construye fuerza real.
-          </span>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-5">
+          Entrena con buena técnica en gym o en casa.
         </h1>
 
-        <!-- Subheadline -->
-        <p class="text-base sm:text-lg text-zinc-300 leading-relaxed mb-8 max-w-2xl mx-auto">
-          Tu compañero de entrenamiento paso a paso con <strong>más de 1,300 ejercicios</strong> (máquinas de gym y peso corporal en casa). Aprende la técnica biomecánica correcta, selecciona músculos en un <strong>mapa interactivo en Rive 2D</strong> y progresa <strong>100% offline</strong>.
+        <p class="text-base sm:text-lg text-zinc-300 leading-relaxed mb-7 max-w-2xl mx-auto">
+          Tenyo te muestra cómo hacer cada ejercicio con +1,300 guías visuales. Elige un músculo en el mapa interactivo y sigue la ejecución paso a paso.
         </p>
 
-        <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <a
             href="#descargar"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 transition-all shadow-xl shadow-emerald-500/25 hover:scale-[1.03] active:scale-[0.98]"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-base font-bold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 transition-all shadow-xl shadow-emerald-500/20 hover:scale-[1.02] active:scale-[0.98]"
           >
             <Download class="w-5 h-5 text-zinc-950" />
-            <span>Unirme a la Prueba y Descargar</span>
+            <span>Unirme a la prueba cerrada</span>
           </a>
 
           <a
-            href="https://github.com/aescalantedev/tenyo-gym-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl text-base font-semibold bg-zinc-900 border border-zinc-700/80 text-zinc-200 hover:text-white hover:border-emerald-500/40 transition-all hover:scale-[1.03] active:scale-[0.98]"
+            href="#capturas"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-base font-semibold bg-zinc-900 border border-zinc-700/80 text-zinc-200 hover:text-white hover:border-emerald-500/40 transition-all"
           >
-            <ExternalLink class="w-5 h-5 text-zinc-400" />
-            <span>Ver Código en GitHub</span>
+            <span>Ver cómo funciona</span>
+            <ArrowRight class="w-4 h-4 text-zinc-400" />
           </a>
         </div>
 
-        <p class="text-xs text-zinc-400 mt-4 flex items-center justify-center gap-2 flex-wrap">
-          <Shield class="w-3.5 h-3.5 text-emerald-400 inline" />
-          <span>Android 8.0+ · Sin registros obligatorios · Sin anuncios · Base de datos 100% local</span>
+        <p class="text-xs text-zinc-400 mt-4">
+          Android 8.0+ · Sin anuncios · Funciona offline
         </p>
       </div>
 
-      <!-- Hero Visual Showcase with Floating Animations -->
-      <div class="relative max-w-5xl mx-auto pt-6">
+      <!-- Visual Showcase -->
+      <div class="relative max-w-5xl mx-auto pt-2">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 items-center">
-          
-          <!-- Screen 1: Exercise Detail (Floats slowly) -->
           <div class="hidden sm:block animate-float-slow">
-            <div class="p-2.5 rounded-[36px] bg-zinc-900/90 border border-zinc-800 shadow-2xl hover:border-emerald-500/40 transition-colors duration-300 backdrop-blur-sm">
+            <div class="p-2.5 rounded-[36px] bg-zinc-900/90 border border-zinc-800 shadow-2xl">
               <img
                 src="/assets/04_exercise_detail.webp"
-                alt="Detalle de Ejercicio Biomecánico Tenyo"
-                class="rounded-[28px] w-full shadow-inner"
+                alt="Detalle del ejercicio y músculos trabajados"
+                class="rounded-[28px] w-full"
                 loading="lazy"
                 width="472"
                 height="1024"
               />
             </div>
-            <p class="text-center text-xs text-zinc-400 mt-3 font-medium flex items-center justify-center gap-1.5">
-              <Activity class="w-3.5 h-3.5 text-emerald-400" />
-              <span>Guías Biomecánicas Detalladas</span>
-            </p>
           </div>
 
-          <!-- Screen 2: Central Featured (Home Dashboard) with Breathing Scale -->
-          <div class="animate-float-center z-20">
-            <div class="p-3 rounded-[40px] bg-gradient-to-b from-emerald-500/40 via-zinc-800 to-zinc-900 border-2 border-emerald-400/60 shadow-2xl shadow-emerald-500/25">
+          <div class="animate-float-center z-20 max-w-xs mx-auto w-full sm:max-w-none">
+            <div class="p-3 rounded-[40px] bg-gradient-to-b from-emerald-500/40 via-zinc-800 to-zinc-900 border-2 border-emerald-400/60 shadow-2xl shadow-emerald-500/20">
               <img
                 src="/assets/02_home_dashboard.webp"
-                alt="Dashboard de Inicio Tenyo App"
-                class="rounded-[30px] w-full shadow-inner"
+                alt="Inicio con resumen de entrenamiento en Tenyo"
+                class="rounded-[30px] w-full"
                 width="472"
                 height="1024"
               />
             </div>
-            <p class="text-center text-xs text-emerald-400 mt-3 font-semibold flex items-center justify-center gap-1.5">
-              <Flame class="w-4 h-4 text-emerald-400" />
-              <span>Dashboard Principal de Rutinas</span>
-            </p>
           </div>
 
-          <!-- Screen 3: Rive Body Map (Floats reverse) -->
           <div class="hidden sm:block animate-float-reverse">
-            <div class="p-2.5 rounded-[36px] bg-zinc-900/90 border border-zinc-800 shadow-2xl hover:border-emerald-500/40 transition-colors duration-300 backdrop-blur-sm">
+            <div class="p-2.5 rounded-[36px] bg-zinc-900/90 border border-zinc-800 shadow-2xl">
               <img
                 src="/assets/05_onboarding_rive_bodymap.webp"
-                alt="Selector Anatómico Interactivo Rive"
-                class="rounded-[28px] w-full shadow-inner"
+                alt="Selector anatómico frente y espalda"
+                class="rounded-[28px] w-full"
                 loading="lazy"
                 width="472"
                 height="1024"
               />
             </div>
-            <p class="text-center text-xs text-zinc-400 mt-3 font-medium flex items-center justify-center gap-1.5">
-              <Target class="w-3.5 h-3.5 text-emerald-400" />
-              <span>Selector Anatómico Rive 2D</span>
-            </p>
           </div>
-
-        </div>
-      </div>
-
-      <!-- Trust Badges Strip -->
-      <div class="mt-16 pt-8 border-t border-zinc-800/60 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-        <div class="p-4 rounded-2xl bg-zinc-900/30 border border-zinc-800/40 hover:border-zinc-700 transition-colors">
-          <div class="text-2xl sm:text-3xl font-extrabold text-white font-display">100%</div>
-          <div class="text-xs text-zinc-400 mt-1">Offline (Room DB)</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-zinc-900/30 border border-zinc-800/40 hover:border-emerald-500/30 transition-colors">
-          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-display">+1,300</div>
-          <div class="text-xs text-zinc-400 mt-1">Ejercicios Explicados</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-zinc-900/30 border border-zinc-800/40 hover:border-zinc-700 transition-colors">
-          <div class="text-2xl sm:text-3xl font-extrabold text-white font-display">0 Anuncios</div>
-          <div class="text-xs text-zinc-400 mt-1">Cero Distracciones</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-zinc-900/30 border border-zinc-800/40 hover:border-emerald-500/30 transition-colors">
-          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-display">Android 8+</div>
-          <div class="text-xs text-zinc-400 mt-1">Compatibilidad Total</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Problem / Solution Section -->
-  <section class="py-20 bg-zinc-950/70 border-y border-zinc-900">
+  <!-- Sección 2: Problema / Solución -->
+  <section class="py-16 bg-zinc-950/70 border-y border-zinc-900">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <h2 class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-2">Entrena con Seguridad</h2>
-        <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
-          Basta de dudar si estás haciendo el ejercicio de forma correcta
-        </h3>
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          Entrena con claridad desde el primer día
+        </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Problem Card -->
-        <div class="p-8 rounded-3xl bg-red-950/10 border border-red-500/20 card-hover-effect">
-          <div class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center mb-4">
-            <X class="w-5 h-5 text-red-400" />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-7 rounded-3xl bg-red-950/10 border border-red-500/20">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center">
+              <X class="w-5 h-5" />
+            </div>
+            <h3 class="text-lg font-bold text-white">Lo que suele frenarte</h3>
           </div>
-          <h4 class="text-lg font-bold text-white mb-3">Los problemas habituales</h4>
-          <ul class="space-y-3.5 text-sm text-zinc-300">
+          <ul class="space-y-3 text-sm text-zinc-300">
             <li class="flex items-start gap-2.5">
               <span class="text-red-400 mt-0.5">•</span>
-              <span>Llegas al gimnasio o empiezas en casa sin saber qué rutina seguir ni qué músculos estás activando.</span>
+              <span>No saber qué ejercicio elegir para trabajar un músculo concreto.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="text-red-400 mt-0.5">•</span>
-              <span>Miedo a lesionarte la espalda o articulaciones por mala postura o técnica deficiente.</span>
+              <span>Dudar sobre la postura y la ejecución mientras entrenas.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="text-red-400 mt-0.5">•</span>
-              <span>Apps pesadas que te exigen internet, crear cuentas y te interrumpen con anuncios molestos.</span>
+              <span>Apps que piden datos personales o interrumpen tu sesión.</span>
             </li>
           </ul>
         </div>
 
-        <!-- Solution Card -->
-        <div class="p-8 rounded-3xl bg-emerald-950/15 border border-emerald-500/30 card-hover-effect">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
-            <Check class="w-5 h-5 text-emerald-400" />
+        <div class="p-7 rounded-3xl bg-emerald-950/15 border border-emerald-500/30">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <Check class="w-5 h-5" />
+            </div>
+            <h3 class="text-lg font-bold text-white">Cómo ayuda Tenyo</h3>
           </div>
-          <h4 class="text-lg font-bold text-white mb-3">La solución con Tenyo</h4>
-          <ul class="space-y-3.5 text-sm text-zinc-200">
+          <ul class="space-y-3 text-sm text-zinc-200">
             <li class="flex items-start gap-2.5">
               <span class="text-emerald-400 mt-0.5">•</span>
-              <span>Más de 1,300 ejercicios explicados paso a paso con postura, agarre y descanso sugerido.</span>
+              <span>Guías paso a paso con postura y músculos implicados.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="text-emerald-400 mt-0.5">•</span>
-              <span>Visualización clara de músculos principales (agonistas) y estabilizadores (sinergistas).</span>
+              <span>Selección visual por zona muscular para encontrar ejercicios rápido.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="text-emerald-400 mt-0.5">•</span>
-              <span>100% offline y ligera: abres la aplicación y comienzas a entrenar en menos de 2 segundos.</span>
+              <span>Todo guardado en tu dispositivo, listo al abrir la app.</span>
             </li>
           </ul>
         </div>
@@ -319,35 +237,25 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Features Grid -->
-  <section id="caracteristicas" class="py-24">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <h2 class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-2">Diseñada para Atletas</h2>
-        <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
-          Todo lo que necesitas para tu entrenamiento diario
-        </h3>
+  <!-- Sección 3: Beneficios / Funciones (máximo 4 tarjetas) -->
+  <section id="beneficios" class="py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          Lo esencial para entrenar mejor
+        </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {features.map((feat) => {
-          const IconComp = feat.icon;
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {benefits.map((item) => {
+          const IconComp = item.icon;
           return (
-            <div class="p-7 rounded-3xl bg-zinc-900/40 border border-zinc-800/80 hover:border-emerald-500/40 card-hover-effect group">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-400 group-hover:text-black transition-all duration-300">
-                  <IconComp class="w-6 h-6" />
-                </div>
-                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
-                  {feat.tag}
-                </span>
+            <div class="p-7 rounded-3xl bg-zinc-900/40 border border-zinc-800/80 hover:border-emerald-500/40 card-hover-effect">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4">
+                <IconComp class="w-5 h-5" />
               </div>
-              <h4 class="text-lg font-bold text-white group-hover:text-emerald-300 transition-colors mb-2">
-                {feat.title}
-              </h4>
-              <p class="text-sm text-zinc-400 leading-relaxed">
-                {feat.description}
-              </p>
+              <h3 class="text-lg font-bold text-white mb-2">{item.title}</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">{item.description}</p>
             </div>
           );
         })}
@@ -355,56 +263,52 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Rive Body Map Highlight -->
-  <section id="anatomia" class="py-20 bg-gradient-to-b from-[#08090a] via-zinc-950 to-[#08090a] border-y border-zinc-900">
+  <!-- Sección 4: Mapa muscular -->
+  <section id="mapa" class="py-20 bg-zinc-950/70 border-y border-zinc-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            <Layers class="w-3.5 h-3.5 text-emerald-400" />
-            <span>Tecnología Rive 2D</span>
-          </div>
-          <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-6 leading-tight">
-            Toca el músculo que quieres entrenar y obtén tu rutina
-          </h3>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-5 leading-tight">
+            Elige el músculo. Encuentra el ejercicio.
+          </h2>
           <p class="text-base text-zinc-300 leading-relaxed mb-6">
-            Olvídate de listas interminables y menús confusos. Tenyo incorpora un <strong>mapa anatómico interactivo impulsado por Rive</strong> que te permite rotar entre vista de Frente y Espalda para seleccionar exactamente los grupos musculares que deseas priorizar.
+            En lugar de buscar en menús largos, toca directamente la zona que quieres trabajar sobre el modelo anatómico para ver ejercicios compatibles.
           </p>
-          <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+          <ul class="space-y-3 text-sm text-zinc-300 mb-8">
             <li class="flex items-center gap-3">
-              <div class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+              <div class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                 <Check class="w-3.5 h-3.5" />
               </div>
-              <span>Arquetipos marciales dinámicos (Toji Fushiguro & Maki Zenin)</span>
+              <span>Vista de frente y espalda.</span>
             </li>
             <li class="flex items-center gap-3">
-              <div class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+              <div class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                 <Check class="w-3.5 h-3.5" />
               </div>
-              <span>Iluminación reactiva en tiempo real al seleccionar pectorales, dorsales, brazos, etc.</span>
+              <span>Selección directa por zona muscular.</span>
             </li>
             <li class="flex items-center gap-3">
-              <div class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+              <div class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                 <Check class="w-3.5 h-3.5" />
               </div>
-              <span>Animaciones de respiración suaves (Idle) con mínimo consumo de batería</span>
+              <span>Modelos anatómicos claros para ubicar cada grupo.</span>
             </li>
           </ul>
           <a
             href="#descargar"
-            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold bg-zinc-100 text-zinc-950 hover:bg-emerald-400 hover:scale-105 active:scale-95 transition-all text-sm shadow-md"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold bg-zinc-100 text-zinc-950 hover:bg-emerald-400 transition-all text-sm"
           >
-            <span>Probar la experiencia interactiva</span>
+            <span>Quiero probar Tenyo</span>
             <ArrowRight class="w-4 h-4" />
           </a>
         </div>
 
         <div class="flex justify-center">
-          <div class="p-3 rounded-[38px] bg-zinc-900/80 border border-zinc-800 shadow-2xl max-w-xs hover:border-emerald-500/40 transition-colors duration-300 group">
+          <div class="p-3 rounded-[38px] bg-zinc-900/80 border border-zinc-800 shadow-2xl max-w-xs">
             <img
               src="/assets/05_onboarding_rive_bodymap.webp"
-              alt="Selector Rive de Cuerpo Completo"
-              class="rounded-[28px] w-full group-hover:scale-[1.02] transition-transform duration-300"
+              alt="Selector anatómico de Tenyo frente y espalda"
+              class="rounded-[28px] w-full"
               loading="lazy"
               width="472"
               height="1024"
@@ -415,223 +319,149 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Screenshots Gallery -->
-  <section id="capturas" class="py-24">
+  <!-- Sección 5: Capturas -->
+  <section id="capturas" class="py-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <h2 class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-2">Galería de la Aplicación</h2>
-        <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
-          Una interfaz pensada para entrenar, no para distraer
-        </h3>
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          Así se ve Tenyo por dentro
+        </h2>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {screenshots.map((s) => (
-          <div class="group flex flex-col">
-            <div class="p-2 rounded-2xl sm:rounded-3xl bg-zinc-900 border border-zinc-800 group-hover:border-emerald-500/40 transition-all duration-300 shadow-lg group-hover:-translate-y-2">
+          <figure class="group flex flex-col">
+            <div class="p-2 rounded-2xl sm:rounded-3xl bg-zinc-900 border border-zinc-800 group-hover:border-emerald-500/40 transition-all duration-300 shadow-lg">
               <img
                 src={s.src}
-                alt={s.title}
+                alt={s.caption}
                 class="rounded-xl sm:rounded-2xl w-full"
                 loading="lazy"
                 width="472"
                 height="1024"
               />
             </div>
-            <div class="mt-3 text-center">
-              <h5 class="text-xs sm:text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">{s.title}</h5>
-              <p class="text-[11px] text-zinc-400 mt-0.5">{s.subtitle}</p>
-            </div>
-          </div>
+            <figcaption class="mt-3 text-center text-xs sm:text-sm text-zinc-300 font-medium px-1">
+              {s.caption}
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- High Conversion Testers & Download Section -->
-  <section id="descargar" class="py-24 bg-gradient-to-b from-[#08090a] via-zinc-950 to-[#08090a] border-t border-zinc-900 relative">
+  <!-- Sección 6: Descarga / prueba cerrada -->
+  <section id="descargar" class="py-20 bg-zinc-950/80 border-t border-zinc-900">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
-          <Smartphone class="w-3.5 h-3.5 text-emerald-400" />
-          <span>Acceso Inmediato a la App</span>
-        </div>
-        <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-4">
-          Descarga Tenyo desde Google Play
-        </h3>
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-3">
+          Únete a la prueba cerrada
+        </h2>
         <p class="text-base text-zinc-300">
-          Tenyo se encuentra en fase de <strong>prueba cerrada en Google Play</strong>. Sigue estos <strong>2 pasos rápidos</strong> para habilitar la descarga en tu cuenta de Google:
+          Google Play requiere validar tu cuenta de Google en el grupo de testers antes de habilitar la descarga.
         </p>
       </div>
 
-      <!-- 2-Step Card Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-        <!-- Step 1 -->
-        <div class="p-8 rounded-3xl bg-zinc-900/60 border-2 border-emerald-500/30 hover:border-emerald-400/60 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 right-0 px-4 py-1.5 bg-emerald-500/20 border-b border-l border-emerald-500/30 rounded-bl-2xl text-[11px] font-bold text-emerald-400 uppercase tracking-wider">
-            Paso 1 Obligatorio
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Paso 1 -->
+        <div class="p-7 rounded-3xl bg-zinc-900/60 border border-zinc-800 flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-display font-extrabold text-lg mb-6 group-hover:scale-110 transition-transform">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-display font-extrabold text-base mb-5">
               1
             </div>
-            <h4 class="text-xl font-bold text-white mb-3">Únete al Grupo de Testers</h4>
+            <h3 class="text-xl font-bold text-white mb-2">Únete al grupo de testers</h3>
             <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              Google Play necesita verificar tu cuenta de Google antes de permitirte ver e instalar la app. Unirte toma solo <strong>1 clic</strong> en Google Groups.
+              Autoriza tu cuenta de Google en un clic para desbloquear el acceso en Play Store.
             </p>
           </div>
           <a
             href="https://groups.google.com/g/tenyo-app-testers"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl text-sm font-bold bg-zinc-100 text-zinc-950 hover:bg-emerald-400 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg"
+            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold bg-zinc-100 text-zinc-950 hover:bg-emerald-400 transition-all"
           >
             <Users class="w-4 h-4" />
-            <span>Unirme al Grupo de Google</span>
-            <ArrowRight class="w-4 h-4 ml-1" />
+            <span>Unirme al grupo de Google</span>
           </a>
         </div>
 
-        <!-- Step 2 -->
-        <div class="p-8 rounded-3xl bg-zinc-900/60 border-2 border-emerald-500/40 hover:border-emerald-400 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group shadow-xl shadow-emerald-500/10">
-          <div class="absolute top-0 right-0 px-4 py-1.5 bg-emerald-400 text-zinc-950 rounded-bl-2xl text-[11px] font-extrabold uppercase tracking-wider">
-            Paso 2 Acceso
-          </div>
+        <!-- Paso 2 -->
+        <div class="p-7 rounded-3xl bg-zinc-900/60 border-2 border-emerald-500/40 flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-emerald-400 text-zinc-950 flex items-center justify-center font-display font-extrabold text-lg mb-6 group-hover:scale-110 transition-transform">
+            <div class="w-10 h-10 rounded-xl bg-emerald-400 text-zinc-950 flex items-center justify-center font-display font-extrabold text-base mb-5">
               2
             </div>
-            <h4 class="text-xl font-bold text-white mb-3">Descargar o Aceptar Invitación</h4>
+            <h3 class="text-xl font-bold text-white mb-2">Instala Tenyo</h3>
             <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              Una vez dentro del grupo, puedes instalar la aplicación directamente desde tu teléfono Android o aceptar la invitación de tester desde tu navegador web:
+              Después de unirte al grupo, abre la ficha de la app para descargarla en tu teléfono.
             </p>
           </div>
-          <div class="flex flex-col gap-3">
+          <div>
             <a
               href="https://play.google.com/store/apps/details?id=com.aescalante.dev.tenyo"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-bold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-emerald-500/25"
+              class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 transition-all shadow-lg shadow-emerald-500/20"
             >
-              <Smartphone class="w-4 h-4 text-zinc-950" />
-              <span>Instalar en Android (Google Play)</span>
-              <ArrowRight class="w-4 h-4 ml-1 text-zinc-950" />
+              <Smartphone class="w-4 h-4" />
+              <span>Abrir en Google Play</span>
             </a>
-
-            <a
-              href="https://play.google.com/apps/testing/com.aescalante.dev.tenyo"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-800/80 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-700/60 transition-colors"
-            >
-              <Globe class="w-3.5 h-3.5 text-emerald-400" />
-              <span>Aceptar invitación vía Web (PC / Navegador)</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Helpful Tester Tip Callout -->
-      <div class="mb-8 p-5 sm:p-6 rounded-2xl bg-amber-950/25 border border-amber-500/30 text-amber-200/90 text-xs sm:text-sm leading-relaxed flex items-start gap-4 backdrop-blur-sm">
-        <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-          <Info class="w-4 h-4 text-amber-400" />
-        </div>
-        <div>
-          <strong class="text-amber-300 font-bold block mb-1 text-sm sm:text-base">
-            ¿Te aparece "App not available" al abrir Google Play?
-          </strong>
-          <p class="text-zinc-300 mb-2">
-            Google Play requiere que tu sesión activa coincida con tu cuenta registrada. Revisa estos 3 puntos rápidos:
-          </p>
-          <ul class="space-y-1.5 text-zinc-300/90 list-disc list-inside">
-            <li><strong>Misma cuenta de Google:</strong> Si tienes varias cuentas en tu navegador, cambia en la esquina superior a la cuenta de Gmail con la que te uniste al Grupo de Testers.</li>
-            <li><strong>Desde WhatsApp / Instagram:</strong> Los navegadores internos no guardan tu sesión de Google. Presiona los tres puntos (<span class="font-mono text-zinc-400">⋮</span>) y elige <em>"Abrir en Chrome"</em> o navegador del sistema.</li>
-            <li><strong>Sincronización inicial:</strong> Si acabas de unirte al grupo, Google puede tardar entre 1 y 5 minutos en activar tu acceso en Play Store.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- System Requirements & Open Source Specs Strip -->
-      <div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-zinc-800 flex items-center justify-center text-emerald-400 flex-shrink-0">
-            <Smartphone class="w-4 h-4" />
-          </div>
-          <div>
-            <span class="text-zinc-200 font-semibold block">Requisitos de Sistema:</span>
-            <span>Android 8.0 (API 27) o superior · Recomendado Android 14+ (API 34+)</span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <a
-            href="https://github.com/aescalantedev/tenyo-gym-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors border border-zinc-700/60 font-semibold"
-          >
-            <ExternalLink class="w-3.5 h-3.5 text-emerald-400" />
-            <span>Código Abierto en GitHub</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Buy Me a Coffee Support Banner -->
-  <section class="py-16">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-[#1c190f] via-zinc-900 to-[#1c190f] border border-amber-400/40 relative overflow-hidden shadow-2xl card-hover-effect">
-        <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <div class="max-w-xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
-              <Coffee class="w-4 h-4 text-amber-300" />
-              <span>Apoyo al Proyecto Independiente</span>
-            </div>
-            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3">
-              ¿Tenyo te ayuda en tus entrenamientos?
-            </h3>
-            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              Tenyo es un desarrollo completamente independiente, sin grandes corporaciones detrás ni publicidad invasiva. Si la app te es útil para entrenar con mejor técnica, puedes invitarle un café al desarrollador y apoyar las próximas actualizaciones.
+            <p class="text-center mt-3 text-xs text-zinc-400">
+              <a
+                href="https://play.google.com/apps/testing/com.aescalante.dev.tenyo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline hover:text-emerald-400 transition-colors"
+              >
+                También puedes aceptar la invitación web
+              </a>
             </p>
           </div>
-
-          <a
-            href="https://buymeacoffee.com/aescalante.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex-shrink-0 inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-base font-bold bg-[#FFDD00] text-zinc-950 hover:bg-yellow-300 transition-all shadow-xl shadow-yellow-500/20 hover:scale-[1.04] active:scale-[0.98]"
-          >
-            <Coffee class="w-6 h-6 text-zinc-950" />
-            <span>Invítame un café</span>
-          </a>
         </div>
       </div>
+
+      <!-- Acordeón de ayuda -->
+      <details class="group rounded-2xl bg-amber-950/20 border border-amber-500/30 p-5 text-sm text-zinc-300">
+        <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-amber-300">
+          <span class="flex items-center gap-2.5">
+            <Info class="w-4 h-4 text-amber-400 flex-shrink-0" />
+            <span>¿Te aparece "App not available" al abrir Google Play?</span>
+          </span>
+          <ChevronDown class="w-4 h-4 text-amber-400 transition-transform group-open:rotate-180" />
+        </summary>
+        <ul class="mt-4 space-y-2 text-xs sm:text-sm text-zinc-300 list-disc list-inside pl-1">
+          <li>Usa la misma cuenta de Google con la que te uniste al grupo de testers.</li>
+          <li>Abre el enlace directamente en Chrome (no en el navegador interno de WhatsApp o redes).</li>
+          <li>Espera de 1 a 5 minutos tras unirte para que Google active tu acceso.</li>
+        </ul>
+      </details>
+
+      <p class="text-center text-xs text-zinc-400 mt-6">
+        Compatible con Android 8.0+ (recomendado Android 14+).
+      </p>
     </div>
   </section>
 
-  <!-- FAQ Section -->
+  <!-- Sección 7: FAQ (máximo 4) -->
   <section class="py-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-14">
-        <h2 class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-2 flex items-center justify-center gap-1.5">
-          <HelpCircle class="w-4 h-4 text-emerald-400" />
-          <span>Preguntas Frecuentes</span>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          Preguntas frecuentes
         </h2>
-        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
-          Respuestas rápidas sobre Tenyo
-        </h3>
       </div>
 
-      <div class="space-y-4">
+      <div class="space-y-3">
         {faqs.map((faq) => (
-          <div class="p-6 rounded-2xl bg-zinc-900/30 border border-zinc-800/80 hover:border-zinc-700/80 transition-colors">
-            <h4 class="text-base font-bold text-white mb-2 flex items-center gap-2">
-              <ChevronRight class="w-4 h-4 text-emerald-400" />
-              <span>{faq.q}</span>
-            </h4>
-            <p class="text-sm text-zinc-400 leading-relaxed pl-6">{faq.a}</p>
-          </div>
+          <details class="group p-5 rounded-2xl bg-zinc-900/30 border border-zinc-800/80 hover:border-zinc-700/80 transition-colors">
+            <summary class="flex items-center justify-between cursor-pointer list-none text-base font-bold text-white">
+              <span class="flex items-center gap-2.5 pr-4">
+                <ChevronRight class="w-4 h-4 text-emerald-400 flex-shrink-0 transition-transform group-open:rotate-90" />
+                <span>{faq.q}</span>
+              </span>
+            </summary>
+            <p class="text-sm text-zinc-400 leading-relaxed pl-6 pt-3">{faq.a}</p>
+          </details>
         ))}
       </div>
     </div>

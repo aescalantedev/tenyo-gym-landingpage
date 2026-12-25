@@ -1,19 +1,22 @@
 ---
 import '../styles/global.css';
-import { Coffee, ArrowRight, ShieldCheck, Users, Download, Globe } from '@lucide/astro';
+import { ArrowRight, ShieldCheck } from '@lucide/astro';
 
 interface Props {
   title?: string;
   description?: string;
+  schema?: Record<string, any> | Record<string, any>[];
 }
 
 const {
-  title = "Tenyo: Rutinas de Gym y Calistenia Offline | +1,300 Ejercicios",
-  description = "Aprende la técnica correcta de más de 1,300 ejercicios, sigue tus rutinas paso a paso y transforma tu fuerza física. 100% offline con mapa corporal interactivo en Rive 2D para Android."
+  title = "Tenyo — Guía de ejercicios y rutinas para Android",
+  description = "Entrena con buena técnica en gym o en casa. +1,300 ejercicios con guías visuales, mapa muscular interactivo y uso offline para Android.",
+  schema
 } = Astro.props;
 
 const siteUrl = "https://tenyo.aescalante.dev";
-const ogImageUrl = `${siteUrl}/assets/02_home_dashboard.webp`;
+const canonicalUrl = `${siteUrl}${Astro.url.pathname}`;
+const ogImageUrl = "https://aescalante.dev/images/tenyo/feature-graphic.webp";
 
 const softwareSchema = {
   "@context": "https://schema.org",
@@ -32,10 +35,15 @@ const softwareSchema = {
   "codeRepository": "https://github.com/aescalantedev/tenyo-gym-app",
   "author": {
     "@type": "Person",
-    "name": "Anthony Escalante",
+    "name": "Antoni Escalante",
     "url": "https://aescalante.dev"
   }
 };
+
+const structuredData = [
+  softwareSchema,
+  ...(Array.isArray(schema) ? schema : schema ? [schema] : [])
+];
 ---
 
 <!doctype html>
@@ -45,7 +53,8 @@ const softwareSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/webp" href="/assets/tenyo_icon.webp" />
     <link rel="icon" type="image/png" href="/assets/tenyo_icon.png" />
-    <link rel="canonical" href={siteUrl} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="text/plain" href={`${siteUrl}/llms.txt`} title="LLM Context" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>
@@ -55,24 +64,24 @@ const softwareSchema = {
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1080" />
-    <meta property="og:image:height" content="1920" />
-    <meta property="og:locale" content="es_LA" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_PE" />
     <meta property="og:site_name" content="Tenyo App" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={siteUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImageUrl} />
 
     <!-- Schema.org JSON-LD -->
-    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,36 +105,27 @@ const softwareSchema = {
           <div class="flex flex-col">
             <span class="font-display font-extrabold text-lg tracking-wider text-white flex items-center gap-1.5">
               TEN<span class="text-emerald-400">Y</span>O
-              <span class="text-[10px] font-normal px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">v1.0</span>
+              <span class="text-[10px] font-normal px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Android</span>
             </span>
-            <span class="text-[11px] text-zinc-400 -mt-0.5 hidden sm:inline">Rutinas de Gym y Casa</span>
+            <span class="text-[11px] text-zinc-400 -mt-0.5 hidden sm:inline">Guía de entrenamiento</span>
           </div>
         </a>
 
         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
-          <a href="/#caracteristicas" class="hover:text-emerald-400 transition-colors">Características</a>
-          <a href="/#anatomia" class="hover:text-emerald-400 transition-colors">Mapa Rive</a>
+          <a href="/#beneficios" class="hover:text-emerald-400 transition-colors">Beneficios</a>
+          <a href="/#mapa" class="hover:text-emerald-400 transition-colors">Mapa</a>
           <a href="/#capturas" class="hover:text-emerald-400 transition-colors">Capturas</a>
-          <a href="/#descargar" class="hover:text-emerald-400 transition-colors">Testers Google Play</a>
+          <a href="/#descargar" class="hover:text-emerald-400 transition-colors">Descargar</a>
           <a href="/privacy" class="hover:text-emerald-400 transition-colors">Privacidad</a>
         </nav>
 
         <div class="flex items-center gap-3">
           <a
-            href="https://buymeacoffee.com/aescalante.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1a1708] border border-amber-400/40 text-amber-300 hover:bg-amber-400 hover:text-black hover:scale-105 active:scale-95 transition-all duration-200"
-          >
-            <Coffee class="w-4 h-4" />
-            <span>Café</span>
-          </a>
-          <a
             href="/#descargar"
             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg shadow-emerald-500/20"
           >
-            <span>Ser Tester</span>
-            <ArrowRight class="w-4 h-4" />
+            <span>Unirme a la prueba cerrada</span>
+            <ArrowRight class="w-4 h-4 hidden sm:inline" />
           </a>
         </div>
       </div>
@@ -137,52 +137,47 @@ const softwareSchema = {
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-zinc-900 bg-[#060708] mt-24">
+    <footer class="border-t border-zinc-900 bg-[#060708] mt-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
           <div class="md:col-span-2">
-            <div class="flex items-center gap-3 mb-4">
+            <div class="flex items-center gap-3 mb-3">
               <img src="/assets/tenyo_logo.webp" alt="Tenyo Logo" class="w-8 h-8 rounded-lg" width="32" height="32" />
               <span class="font-display font-extrabold text-lg tracking-wider text-white">
                 TEN<span class="text-emerald-400">Y</span>O
               </span>
             </div>
-            <p class="text-sm text-zinc-400 max-w-sm mb-4 leading-relaxed">
-              Tu compañero de entrenamiento físico y biomecánica en Android con más de 1,300 ejercicios explicados paso a paso. Diseñado para guiarte en el gimnasio o desde casa con técnica precisa, 100% offline y sin publicidad.
-            </p>
-            <p class="text-xs text-zinc-400">
-              Desarrollado con dedicación por <a href="https://aescalante.dev" class="text-zinc-300 hover:text-emerald-400 underline">Anthony Escalante</a>.
+            <p class="text-sm text-zinc-400 max-w-sm leading-relaxed">
+              Guía de +1,300 ejercicios para entrenar en Android.
             </p>
           </div>
 
           <div>
-            <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-wider mb-3">Navegación</h4>
+            <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-wider mb-3">Secciones</h4>
             <ul class="space-y-2 text-sm text-zinc-400">
-              <li><a href="/#caracteristicas" class="hover:text-emerald-400 transition-colors">Características</a></li>
-              <li><a href="/#anatomia" class="hover:text-emerald-400 transition-colors">Selector Anatómico Rive</a></li>
-              <li><a href="/#capturas" class="hover:text-emerald-400 transition-colors">Capturas de Pantalla</a></li>
-              <li><a href="/#descargar" class="hover:text-emerald-400 transition-colors">Programa de Testers</a></li>
+              <li><a href="/#beneficios" class="hover:text-emerald-400 transition-colors">Beneficios</a></li>
+              <li><a href="/#mapa" class="hover:text-emerald-400 transition-colors">Selector corporal</a></li>
+              <li><a href="/#capturas" class="hover:text-emerald-400 transition-colors">Capturas</a></li>
+              <li><a href="/#descargar" class="hover:text-emerald-400 transition-colors">Descargar</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-wider mb-3">Comunidad & Enlaces</h4>
+            <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-wider mb-3">Enlaces</h4>
             <ul class="space-y-2 text-sm text-zinc-400">
-              <li><a href="https://groups.google.com/g/tenyo-app-testers" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5"><Users class="w-3.5 h-3.5 text-emerald-400" /> Grupo de Testers</a></li>
-              <li><a href="https://play.google.com/store/apps/details?id=com.aescalante.dev.tenyo" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5"><Download class="w-3.5 h-3.5 text-emerald-400" /> Google Play (Android)</a></li>
-              <li><a href="https://play.google.com/apps/testing/com.aescalante.dev.tenyo" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5"><Globe class="w-3.5 h-3.5 text-emerald-400" /> Acceso Web Testers</a></li>
-              <li><a href="https://github.com/aescalantedev/tenyo-gym-app" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">GitHub (tenyo-gym-app)</a></li>
-              <li><a href="/privacy" class="hover:text-emerald-400 transition-colors">Política de Privacidad</a></li>
-              <li><a href="https://buymeacoffee.com/aescalante.dev" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">Apoyar con un café</a></li>
+              <li><a href="https://github.com/aescalantedev/tenyo-gym-app" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">GitHub</a></li>
+              <li><a href="/privacy" class="hover:text-emerald-400 transition-colors">Política de privacidad</a></li>
+              <li><a href="https://buymeacoffee.com/aescalante.dev" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">Apoyar el proyecto</a></li>
+              <li><a href="https://aescalante.dev" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">Contacto</a></li>
             </ul>
           </div>
         </div>
 
         <div class="pt-8 border-t border-zinc-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-          <span>&copy; {new Date().getFullYear()} Tenyo App. Código abierto y libre de telemetría.</span>
+          <span>&copy; {new Date().getFullYear()} Tenyo. Código abierto.</span>
           <span class="flex items-center gap-1.5 text-zinc-400">
             <ShieldCheck class="w-3.5 h-3.5 text-emerald-400" />
-            <span>Desarrollado por <a href="https://aescalante.dev" class="text-emerald-400 hover:underline">aescalante.dev</a></span>
+            <span>Android 8.0+ · <a href="https://aescalante.dev" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">aescalante.dev</a></span>
           </span>
         </div>
       </div>

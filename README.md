@@ -1,12 +1,18 @@
-# Tenyo Web Landing Page & Legal Portal
+# Tenyo Landing Page
 
-Landing page oficial y portal de políticas de privacidad para la aplicación **Tenyo: Rutinas de Gym y Casa**, diseñada con [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.com) e iconos vectoriales de [@lucide/astro](https://lucide.dev).
+Landing page oficial y portal de privacidad de **Tenyo**, aplicación Android de entrenamiento con guía visual de ejercicios y mapa muscular interactivo.
 
-## 🚀 Rutas Principales
-- `/`: Landing page de alta conversión (Hero, beneficios, mapa Rive, capturas, FAQ, Buy Me a Coffee).
-- `/privacy`: **Política de Privacidad oficial** lista para ingresar en Google Play Console.
+- **URL de producción:** https://tenyo.aescalante.dev
+- **Stack:** [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.com) y [@lucide/astro](https://lucide.dev)
+- **Estado del producto:** Prueba cerrada en Google Play
 
-## 📦 Comandos Disponibles
+## Rutas principales
+
+- `/`: Landing page enfocada en la conversión a la prueba cerrada en Google Play (Hero, Problema/Solución, Beneficios, Mapa muscular, Capturas, Descarga en 2 pasos, FAQ y Footer).
+- `/privacy`: Política de privacidad oficial para Google Play Console.
+- `/llms.txt`: Resumen de contexto para agentes y buscadores.
+
+## Comandos disponibles
 
 ```bash
 # Instalar dependencias
@@ -22,11 +28,10 @@ pnpm build
 pnpm preview
 ```
 
-## 🌐 Despliegue en subdominio (tenyo.aescalante.dev)
+## Despliegue (`tenyo.aescalante.dev`)
 
-### En Vercel o Cloudflare Pages:
-1. Conecta este repositorio o carpeta a tu proyecto.
-2. Build command: `pnpm build`
-3. Output directory: `dist`
-4. En la configuración de dominio, añade el dominio personalizado `tenyo.aescalante.dev`.
-5. Apunta el registro CNAME en tu DNS hacia tu proveedor.
+En Vercel o Cloudflare Pages:
+1. Conecta este repositorio.
+2. **Build command:** `pnpm build`
+3. **Output directory:** `dist`
+4. Añade el dominio personalizado `tenyo.aescalante.dev` y configura el registro CNAME en tu DNS.
